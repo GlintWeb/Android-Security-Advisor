@@ -3,7 +3,7 @@
 
 [العربية](README_AR.md) · [Privacy](PRIVACY.md) · [Security](SECURITY.md) · [Changes](CHANGELOG.md) · [Dependencies](THIRD_PARTY.md)
 
-Free Windows desktop application for authorized Android security and privacy analysis. The project grew out of manual behavioral investigations that began in 2020, helping people understand unexpected phone activity and preserve useful information for competent authorities.
+Free Windows desktop application for authorized Android security and privacy analysis. The project grew out of manual behavioral investigations that began in 2010, helping people understand unexpected phone activity and preserve useful information for competent authorities.
 
 ## Features
 - ADB system snapshots and live polling, sensor events, camera/torch and microphone context, timeline, network UID mapping and evidence views.
