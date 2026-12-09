@@ -1,5 +1,5 @@
 # Android Security Advisor — V0.6.8.5
-**Understand. Detect. Protect Yourself.** | Developed by Mohamed Salah
+**Understand. Detect. Protect Yourself.** 
 
 [العربية](README_AR.md) · [Privacy](PRIVACY.md) · [Security](SECURITY.md) · [Changes](CHANGELOG.md) · [Dependencies](THIRD_PARTY.md)
 
