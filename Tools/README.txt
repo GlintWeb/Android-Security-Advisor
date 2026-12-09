@@ -1,0 +1,1 @@
+Install Android SDK Build-Tools using Android Studio SDK Manager or sdkmanager. Copy the official build-tools/<version>/lib/apksigner.jar here. Install Java 17 and ensure java is on PATH. Keep upstream notices and verify the origin of downloads. Do not commit the JAR. See EngineSetup.txt for optional engines.

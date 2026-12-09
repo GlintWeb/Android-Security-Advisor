@@ -1,0 +1,31 @@
+using System.Diagnostics;
+using System.Text.RegularExpressions;
+namespace AndroidSecurityAdvisor;
+static class AdvancedEngines
+{
+ public static string? Defender(){var root=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),"Microsoft","Windows Defender","Platform");try{if(Directory.Exists(root)){var p=Directory.GetDirectories(root).OrderByDescending(x=>Version.TryParse(Path.GetFileName(x).Split('-')[0],out var v)?v:new Version()).Select(x=>Path.Combine(x,"MpCmdRun.exe")).FirstOrDefault(File.Exists);if(p!=null)return p;}}catch(IOException){}catch(UnauthorizedAccessException){}var fallback=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),"Windows Defender","MpCmdRun.exe");return File.Exists(fallback)?fallback:null;}
+ public static string Python => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"AndroidSecurityAdvisor","Engines","Python","Scripts","python.exe");
+ public static bool DefenderOptIn {get;set;}
+ public static async Task<(bool Review,bool Complete,string Evidence)> Analyze(string apk,CancellationToken ct){var lines=new List<string>();bool review=false,complete=true;
+ if(DefenderOptIn && Defender() is string exe){var r=await LocalMalware.Run(exe,new[]{"-Scan","-ScanType","3","-File",apk,"-DisableRemediation"},ct);lines.Add($"Defender exit {r.Code}: {r.Output}");review|=r.Code==2;complete&=r.Code==0;}else lines.Add("Defender: unavailable or not opted in");
+ if(File.Exists(Python)){var script=Path.Combine(AppContext.BaseDirectory,"Tools","analyze_dex.py");var r=await LocalMalware.Run(Python,new[]{script,apk},ct);lines.Add($"DEX analysis exit {r.Code}: {r.Output}");complete&=r.Code==0;review|=r.Code==0&&r.Output.Contains("REVIEW:",StringComparison.Ordinal);}else {complete=false;lines.Add("DEX analysis unavailable: configure Python environment");}
+ var extra=await SupplementalEngines.Analyze(apk,ct);review|=extra.Review;complete&=extra.Complete;lines.Add(extra.Evidence);
+ return(review,complete,string.Join("\n",lines));}
+}
+sealed partial class MainForm
+{
+ void ShowEngineManager(){using var f=new Form{Text=T("Security engine manager","إدارة محركات الحماية"),Width=780,Height=560,StartPosition=FormStartPosition.CenterParent};var p=new FlowLayoutPanel{Dock=DockStyle.Fill,FlowDirection=FlowDirection.TopDown,WrapContents=false,AutoScroll=true,Padding=new Padding(16)};f.Controls.Add(p);
+ void Link(string label,string url){var b=new Button{AutoSize=true,Text=label};b.Click+=(_,_)=>OpenWeb(url);p.Controls.Add(b);}
+ p.Controls.Add(new Label{AutoSize=true,Text="Microsoft Defender: "+(AdvancedEngines.Defender()!=null?"Executable found (readiness not verified)":"Unavailable")});
+ var consent=new CheckBox{AutoSize=true,Checked=AdvancedEngines.DefenderOptIn,Text=T("Enable Defender scans (Windows cloud/sample settings apply)","تفعيل فحص Defender (تطبق إعدادات السحابة وإرسال العينات في ويندوز)")};consent.CheckedChanged+=(_,_)=>AdvancedEngines.DefenderOptIn=consent.Checked;p.Controls.Add(consent);
+ Link("Microsoft Defender — official help","https://support.microsoft.com/windows");Link("ClamAV — official download","https://www.clamav.net/downloads");Link("YARA — official releases","https://github.com/VirusTotal/yara/releases");Link("Python — official download","https://www.python.org/downloads/windows/");Link("Androguard","https://github.com/androguard/androguard");Link("Quark Engine","https://github.com/quark-engine/quark-engine");Link("APKiD","https://github.com/rednaga/APKiD");
+ var setup=new Button{AutoSize=true,Text=T("Open local setup instructions","فتح تعليمات التجهيز المحلي")};setup.Click+=(_,_)=>{var file=Path.Combine(AppContext.BaseDirectory,"Tools","EngineSetup.txt");if(File.Exists(file))Process.Start(new ProcessStartInfo(file){UseShellExecute=true});};p.Controls.Add(setup);
+ var install=new Button{AutoSize=true,Text=T("Install / repair DEX environment","تثبيت / إصلاح بيئة تحليل DEX")};p.Controls.Add(install);
+ var status=new Label{AutoSize=true,MaximumSize=new Size(690,0)};p.Controls.Add(status);
+ install.Click+=async(_,_)=>{if(MessageBox.Show(f,T("Download Androguard and dependencies from PyPI into a local Python environment? Python must already be installed.","تنزيل Androguard ومتطلباته من PyPI داخل بيئة محلية؟ يجب تثبيت Python أولاً."),f.Text,MessageBoxButtons.YesNo)!=DialogResult.Yes)return;
+ install.Enabled=false;f.ControlBox=false;try{var root=Path.GetDirectoryName(Path.GetDirectoryName(AdvancedEngines.Python))!;var r=await LocalMalware.Run("py.exe",new[]{"-3","-m","venv",root},CancellationToken.None);if(r.Code==0)r=await LocalMalware.Run(AdvancedEngines.Python,new[]{"-m","pip","--isolated","install","--index-url","https://pypi.org/simple","androguard==4.1.3"},CancellationToken.None);if(r.Code==0)r=await LocalMalware.Run(AdvancedEngines.Python,new[]{"-c","import androguard; print(androguard.__version__)"},CancellationToken.None);status.Text=r.Code==0?T("DEX environment ready","بيئة DEX جاهزة"):T("Setup failed","فشل التجهيز")+": "+r.Output;}catch(Exception ex){status.Text=ex.Message;}finally{install.Enabled=true;f.ControlBox=true;}};
+ var extras=new Button{AutoSize=true,Text=T("Install APKiD / Quark","تثبيت APKiD وQuark")};p.Controls.Add(extras);
+ extras.Click+=async(_,_)=>{if(!File.Exists(AdvancedEngines.Python)){status.Text=T("Install DEX environment first","جهز بيئة DEX أولاً");return;}if(MessageBox.Show(f,T("Download APKiD and Quark from PyPI?","تنزيل APKiD وQuark من PyPI؟"),f.Text,MessageBoxButtons.YesNo)!=DialogResult.Yes)return;extras.Enabled=install.Enabled=false;f.ControlBox=false;try{var r=await LocalMalware.Run(AdvancedEngines.Python,new[]{"-m","pip","--isolated","install","--index-url","https://pypi.org/simple","apkid","quark-engine"},CancellationToken.None);status.Text=r.Code==0?T("Installed; verify rules and CLI before scanning","تم التثبيت؛ تحقق من القواعد والمحركات قبل الفحص"):r.Output;}catch(Exception ex){status.Text=ex.Message;}finally{extras.Enabled=install.Enabled=true;f.ControlBox=true;}};
+ Link("FlowDroid — official project","https://github.com/secure-software-engineering/FlowDroid");Link("Ghidra — official project","https://github.com/NationalSecurityAgency/ghidra");
+ f.ShowDialog(this);}
+}

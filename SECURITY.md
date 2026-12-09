@@ -1,0 +1,2 @@
+# Security policy
+Report vulnerabilities privately to glintweb@outlook.com (confirm this mailbox before publication). Include affected version, reproduction steps and impact. Do not include real device reports, APKs containing personal data, credentials or identifiers. Use synthetic test data. Please allow reasonable time for investigation before public disclosure. No response-time guarantee or bounty is offered. Use only devices you own or have lawful authorization to inspect.

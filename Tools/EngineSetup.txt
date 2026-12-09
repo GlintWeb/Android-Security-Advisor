@@ -1,0 +1,6 @@
+Install Python from https://www.python.org/downloads/windows/ and verify its publisher.
+Run PowerShell as your normal user:
+py -3 -m venv "$env:LOCALAPPDATA\AndroidSecurityAdvisor\Engines\Python"
+& "$env:LOCALAPPDATA\AndroidSecurityAdvisor\Engines\Python\Scripts\python.exe" -m pip install androguard==4.1.3
+This downloads dependencies from PyPI; review them before installation.
+Quark and APKiD are not integrated yet. Defender requires explicit session consent.

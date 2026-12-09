@@ -1,0 +1,1 @@
+Download official Windows SDK Platform-Tools from https://developer.android.com/tools/releases/platform-tools and extract the contents of its platform-tools directory here. Keep its notices. Do not commit the downloaded binaries. The app expects adb.exe and its companion DLLs here or an ADB path selected in the UI.

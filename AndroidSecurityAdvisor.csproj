@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Platforms>AnyCPU;x64</Platforms>
+    <AssemblyName>AndroidSecurityAdvisor</AssemblyName>
+    <RootNamespace>AndroidSecurityAdvisor</RootNamespace>
+    <Product>Android Security Advisor</Product>
+    <Company>Mohamed Salah</Company>
+    <Authors>Mohamed Salah</Authors>
+    <Copyright>Copyright © Mohamed Salah 2026</Copyright>
+    <Description>Free Android Security and Privacy Analysis</Description>
+    <Version>0.6.8.5</Version>
+    <AssemblyVersion>0.6.8.5</AssemblyVersion>
+    <FileVersion>0.6.8.5</FileVersion>
+    <InformationalVersion>0.6.8.5</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Update="platform-tools\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+    <None Update="Tools\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+  </ItemGroup>
+</Project>

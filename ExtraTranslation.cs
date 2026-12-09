@@ -1,0 +1,7 @@
+namespace AndroidSecurityAdvisor;
+static class ExtraTranslation
+{
+ static readonly (string En,string Ar)[] Terms={
+ ("AppOps Restrictions","قيود عمليات التطبيقات"),("AppOps policy location tags","وسوم سياسة الموقع"),("ModeCallback","مراقب تغير الصلاحية"),("appWidgetVisible","عنصر التطبيق المصغر ظاهر"),("Torch strength","شدة الفلاش"),("Active Camera Clients","عملاء الكاميرا النشطون"),("Request Injector","مكون إدخال طلبات الكاميرا"),("Saved Original Requests","الطلبات الأصلية المحفوظة"),("EnforcingAdmin","مسؤول تطبيق السياسات"),("Device Owner Type","نوع مالك الجهاز"),("Active vpn type","نوع VPN النشط"),("UnderlyingNetworks","الشبكات الأساسية"),("Can't find service","الخدمة غير متاحة"),("Netlink socket","قناة اتصال النواة"),("mSavedBatteryAsoc","مؤشر سعة البطارية"),("mSavedBatteryBsoh","مؤشر صحة البطارية"),("IcAuthenticationResults","نتيجة مصادقة البطارية"),("DUAL_APP","تطبيق مزدوج"),("LAST-ACK","انتظار تأكيد الإغلاق"),("ACTIVITY_RESUMED","استئناف التطبيق"),("ACTIVITY_PAUSED","توقف التطبيق مؤقتًا"),("voltage","الجهد (مللي فولت)"),("temperature","الحرارة (أعشار درجة مئوية)"),("level","المستوى"),("ro.debuggable","قابلية تصحيح النظام"),("ro.secure","حالة بناء النظام الآمن"),("No supported evidence retained / privacy filter","لم يتم الاحتفاظ بأدلة مدعومة / مرشح الخصوصية")};
+ public static string Apply(string s){foreach(var (en,ar) in Terms)s=System.Text.RegularExpressions.Regex.Replace(s,@"(?<![\w.])"+System.Text.RegularExpressions.Regex.Escape(en)+@"(?![\w.])",ar);return s;}
+}
