@@ -25,6 +25,6 @@ Free Windows desktop application for authorized Android security and privacy ana
 ADB visibility varies by Android version and manufacturer. Camera access does not establish photo capture; historical PIDs may be reused; IP ownership is not attribution. No finding guarantees safety or proves compromise by itself. This tool does not remove malware. Preserve evidence before resetting or flashing official firmware, and secure affected accounts separately. Experimental engines require Windows integration testing. No validated full taint parser, native disassembly or SQLite cache.
 
 ## License
-Project-owned source: GPL-3.0-only, copyright © 2026 Mohamed Salah, subject to the owner's confirmation before publication. Third-party tools have separate licenses. See LICENSE and THIRD_PARTY.md.
+Project-owned source: GPL-3.0-only, copyright © 2026 GlintWeb, subject to the owner's confirmation before publication. Third-party tools have separate licenses. See LICENSE and THIRD_PARTY.md.
 
 Official website: https://glintweb.com/android-security-advisor/
