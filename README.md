@@ -27,4 +27,3 @@ ADB visibility varies by Android version and manufacturer. Camera access does no
 ## License
 Project-owned source: GPL-3.0-only, copyright © 2026 GlintWeb, subject to the owner's confirmation before publication. Third-party tools have separate licenses. See LICENSE and THIRD_PARTY.md.
 
-Official website: https://glintweb.com/android-security-advisor/
